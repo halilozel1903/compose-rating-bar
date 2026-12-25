@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-rating-bar/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-rating-bar/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-rating-bar"><img src="https://jitpack.io/v/halilozel1903/compose-rating-bar.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.12-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
 </p>
@@ -26,6 +26,14 @@ Captured from the sample app on an Android emulator by CI.
 | Review summary | Rate your stay | Styles | Dark mode |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/summary-light.png" alt="A 4.6 average from 1,284 reviews with distribution bars and guest reviews" width="260"> | <img src="docs/screenshots/review-light.png" alt="A Rate your stay card with 4.5 stars selected, aspect ratings and a comment" width="260"> | <img src="docs/screenshots/styles-light.png" alt="Stars in three sizes, hearts, an emoji mood scale and more" width="260"> | <img src="docs/screenshots/review-dark.png" alt="The Rate your stay card in dark mode" width="260"> |
+
+<details>
+<summary>More screens in dark mode</summary>
+<br>
+
+<img src="docs/screenshots/styles-dark.png" alt="Stars in three sizes, hearts, an emoji mood scale and more, in dark mode" width="260"> <img src="docs/screenshots/summary-dark.png" alt="A 4.6 average from 1,284 reviews with distribution bars and guest reviews, in dark mode" width="260">
+
+</details>
 
 ## Features
 
@@ -59,9 +67,9 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-rating-bar:compose-rating-bar:1.0.0")
+    implementation("com.github.halilozel1903.compose-rating-bar:compose-rating-bar:1.1.0")
     // Pure Kotlin math only (for JVM/KMP modules or your own UI):
-    // implementation("com.github.halilozel1903.compose-rating-bar:compose-rating-bar-core:1.0.0")
+    // implementation("com.github.halilozel1903.compose-rating-bar:compose-rating-bar-core:1.1.0")
 }
 ```
 
@@ -189,9 +197,20 @@ adb shell am start -n io.github.halilozel1903.ratingbar.sample/.MainActivity --e
 | `ratingbar` | Compose: `RatingBar`, `RatingIndicator`, `RatingSummary`, `RatingDistributionBars`, `RatingStyle`, `RatingShapes`. Published as `compose-rating-bar` |
 | `sample` | A hotel review page with screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Material 3 · Compose animation (`Animatable`, springs) · Pointer input gestures · Semantics · GitHub Actions
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Material 3 · Compose animation (`Animatable`, springs) · Pointer input gestures · Semantics · GitHub Actions
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
